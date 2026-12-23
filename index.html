@@ -1290,6 +1290,107 @@
     height: 340px;
   }
 }
+    /* Native dialog lightbox */
+
+
+    .lightbox {
+
+      width: min(1100px, calc(100% - 24px));
+
+      max-height: 94vh;
+
+      max-height: 94dvh;
+
+      padding: 18px;
+
+      color: var(--text);
+
+      background: #0c121b;
+
+      border: 1px solid var(--line);
+
+      border-radius: 18px;
+
+    }
+
+
+    .lightbox::backdrop {
+
+      background: #000d;
+
+      backdrop-filter: blur(6px);
+
+    }
+
+
+    .lightbox-head {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      margin-bottom: 12px;
+
+    }
+
+
+    .close-button {
+
+      flex-shrink: 0;
+
+      width: 44px;
+
+      height: 44px;
+
+      border: 1px solid var(--line);
+
+      border-radius: 10px;
+
+      background: var(--panel);
+
+      color: var(--text);
+
+      font-size: 1.6rem;
+
+      cursor: pointer;
+
+    }
+
+
+    .lightbox-image {
+
+      display: block;
+
+      width: 100%;
+
+      height: min(70vh, 800px);
+
+      height: min(70dvh, 800px);
+
+      object-fit: contain;
+
+      background: #070b10;
+
+      border-radius: 10px;
+
+    }
+
+
+    .lightbox-link {
+
+      display: inline-block;
+
+      color: var(--green);
+
+      font-size: .85rem;
+
+      margin-top: 12px;
+
+    }
   </style>
 </head>
 
