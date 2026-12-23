@@ -1228,7 +1228,68 @@
         max-width: 150px; 
       }
     }
-    
+    /* Voucher and Local AI gallery styling */
+.voucher-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.voucher-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.voucher-gallery .image-button {
+  width: 100%;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #090e14;
+  border: 1px solid var(--line, #25313f);
+  border-radius: 14px;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.voucher-gallery .image-button:hover {
+  border-color: var(--green, #55efb0);
+  transform: translateY(-2px);
+}
+
+.voucher-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+@media (max-width: 760px) {
+  .voucher-gallery {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding: 4px 2px 14px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: var(--green, #55efb0) #0b1117;
+  }
+
+  .voucher-gallery figure {
+    flex: 0 0 78%;
+    max-width: 260px;
+    scroll-snap-align: start;
+  }
+
+  .voucher-gallery .image-button {
+    height: 340px;
+  }
+}
   </style>
 </head>
 
@@ -1926,266 +1987,226 @@
 
     <!-- Local AI Lab -->
     <section class="section" id="lab">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <p class="section-index">06 / VOID LAB</p>
-            <h2 class="section-title">
-              เปลี่ยนมือถือเรือธงตกรุ่นให้เป็น AI ขนาดพกพา
-            </h2>
-          </div>
+  <div class="container">
+    <div class="section-header reveal visible">
+      <div>
+        <p class="section-index">06 / VOID LAB</p>
+        <h2 class="section-title">
+          เปลี่ยนมือถือเรือธงตกรุ่นให้เป็น AI ขนาดพกพา
+        </h2>
+      </div>
 
-          <p class="section-intro">
-            งานอดิเรกที่กำลังทดลองคือการนำฮาร์ดแวร์เก่า
-            ที่ยังมีประสิทธิภาพกลับมาใช้ประโยชน์
-            ลดการพึ่งพาบริการคลาวด์
-            และเปิดโอกาสให้สร้างระบบ AI
-            ที่ทำงานภายในอุปกรณ์ได้
+      <p class="section-intro">
+        งานอดิเรกที่กำลังทดลองคือการนำฮาร์ดแวร์เก่า
+        ที่ยังมีประสิทธิภาพกลับมาใช้ประโยชน์
+        ลดการพึ่งพาบริการคลาวด์
+        และเปิดโอกาสให้สร้างระบบ AI
+        ที่ทำงานภายในอุปกรณ์ได้
+      </p>
+    </div>
+
+    <div class="lab-grid">
+      <div class="card phone-visual reveal visible" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-screen">
+            <strong>VOID LOCAL AI</strong>
+            <span>device: fold-series</span>
+            <span>ram: 12 GB</span>
+            <span>compute: snapdragon 8</span>
+            <span>runtime: llama.cpp / mnn-llm</span>
+            <span class="running">● model running locally</span>
+          </div>
+        </div>
+      </div>
+
+      <article class="card lab-content reveal visible">
+        <p class="card-label">// EXPERIMENTAL PROJECT</p>
+        <h3>Local AI ที่ไม่ต้องส่งข้อมูลทุกอย่างขึ้นคลาวด์</h3>
+
+        <p>
+          ทดลองใช้ Samsung Z Fold 2 และ Z Fold 5
+          ซึ่งมี RAM 12GB และชิป Snapdragon 8 Series
+          เพื่อรันโมเดลภาษาภายในเครื่องผ่าน Llama.cpp
+          หรือ MNN-LLM รวมถึงปรับแต่งโมเดล
+          ให้เหมาะกับข้อจำกัดของอุปกรณ์
+        </p>
+
+        <p>
+          เป้าหมายคือการต่อยอดไปสู่โปรเจกต์ AI
+          ที่ประหยัดค่าใช้บริการ ใช้งานแบบออฟไลน์ได้
+          และช่วยเพิ่มความเป็นส่วนตัวของข้อมูล
+          เช่น โปรแกรมสแกนและอ่านข้อความจากใบเสร็จ
+          สำหรับนำไปใช้งานโดยไม่ต้องเสียค่าบริการ AI รายครั้ง
+        </p>
+
+        <ul class="lab-points">
+          <li>
+            <strong>01.</strong>
+            ใช้ฮาร์ดแวร์เดิมให้เกิดประโยชน์สูงสุด
+          </li>
+          <li>
+            <strong>02.</strong>
+            ลดค่าใช้จ่ายบริการ AI ภายนอก
+          </li>
+          <li>
+            <strong>03.</strong>
+            ประมวลผลข้อมูลภายในอุปกรณ์
+          </li>
+          <li>
+            <strong>04.</strong>
+            ทดลองก่อน แล้วค่อยพัฒนาเป็นสิ่งที่ใช้ได้จริง
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card voucher-project reveal visible" style="margin-top: 24px;">
+      <p class="card-label">// SCREENSHOTS</p>
+      <div class="voucher-gallery click-gallery">
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ Local AI 1" data-title="Local AI — รูปที่ 1">
+            <img src="./assets/images/local_1.png" alt="ภาพ Local AI 1" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ Local AI 2" data-title="Local AI — รูปที่ 2">
+            <img src="./assets/images/local_2.png" alt="ภาพ Local AI 2" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ Local AI 3" data-title="Local AI — รูปที่ 3">
+            <img src="./assets/images/local_3.png" alt="ภาพ Local AI 3" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+      </div>
+    </article>
+  
+    <!-- แอปใบสำคัญและเอกสารธุรกิจ -->
+    <article class="card voucher-project reveal" style="margin-top: 24px;">
+      <p class="card-label">// EXPERIMENTAL PROJECT</p>
+
+      <h3>แอปใบสำคัญและเอกสารธุรกิจ</h3>
+
+      <p>
+        แอปสำหรับสร้างและจัดการเอกสารธุรกิจ
+        รวมงานเอกสารที่ใช้บ่อยไว้ในที่เดียว
+        ตั้งแต่การกรอกข้อมูลลูกค้า เพิ่มรายการ
+        บันทึกเอกสาร ไปจนถึงการพิมพ์สำหรับนำไปใช้งาน
+      </p>
+
+      <ul class="document-types" aria-label="ประเภทเอกสารที่รองรับ">
+        <li>ใบสำคัญรับ</li>
+        <li>ใบสำคัญจ่าย</li>
+        <li>บิลเงินสด</li>
+        <li>ใบเสนอราคา</li>
+        <li>ใบแจ้งหนี้</li>
+        <li>ใบเสร็จรับเงิน</li>
+      </ul>
+
+      <div class="voucher-features">
+        <section>
+          <h4>สร้าง บันทึก และพิมพ์เอกสาร</h4>
+          <p>
+            จัดการเลขที่เอกสาร วันที่ ข้อมูลลูกค้า และสถานะเอกสาร
+            พร้อมระบบบันทึกข้อมูลและพิมพ์เอกสาร
+            เพื่อช่วยให้การทำงานเป็นระเบียบและค้นหาย้อนหลังได้สะดวก
           </p>
-        </div>
-
-        <div class="lab-grid">
-          <div class="card phone-visual reveal" aria-hidden="true">
-            <div class="phone">
-              <div class="phone-screen">
-                <strong>VOID LOCAL AI</strong>
-                <span>device: fold-series</span>
-                <span>ram: 12 GB</span>
-                <span>compute: snapdragon 8</span>
-                <span>runtime: llama.cpp / mnn-llm</span>
-                <span class="running">● model running locally</span>
-              </div>
-            </div>
-          </div>
-
-          <article class="card lab-content reveal">
-            <p class="card-label">// EXPERIMENTAL PROJECT</p>
-            <h3>Local AI ที่ไม่ต้องส่งข้อมูลทุกอย่างขึ้นคลาวด์</h3>
-
-            <p>
-              ทดลองใช้ Samsung Z Fold 2 และ Z Fold 5
-              ซึ่งมี RAM 12GB และชิป Snapdragon 8 Series
-              เพื่อรันโมเดลภาษาภายในเครื่องผ่าน Llama.cpp
-              หรือ MNN-LLM รวมถึงปรับแต่งโมเดล
-              ให้เหมาะกับข้อจำกัดของอุปกรณ์
-            </p>
-
-            <p>
-              เป้าหมายคือการต่อยอดไปสู่โปรเจกต์ AI
-              ที่ประหยัดค่าใช้บริการ ใช้งานแบบออฟไลน์ได้
-              และช่วยเพิ่มความเป็นส่วนตัวของข้อมูล
-              เช่น โปรแกรมสแกนและอ่านข้อความจากใบเสร็จ
-              สำหรับนำไปใช้งานโดยไม่ต้องเสียค่าบริการ AI รายครั้ง
-            </p>
-
-            <ul class="lab-points">
-              <li>
-                <strong>01.</strong>
-                ใช้ฮาร์ดแวร์เดิมให้เกิดประโยชน์สูงสุด
-              </li>
-              <li>
-                <strong>02.</strong>
-                ลดค่าใช้จ่ายบริการ AI ภายนอก
-              </li>
-              <li>
-                <strong>03.</strong>
-                ประมวลผลข้อมูลภายในอุปกรณ์
-              </li>
-              <li>
-                <strong>04.</strong>
-                ทดลองก่อน แล้วค่อยพัฒนาเป็นสิ่งที่ใช้ได้จริง
-              </li>
-            </ul>
-          </article>
-		  
-		  
-        </div>
-		<article class="card voucher-project reveal">
-		<div class="voucher-gallery">
-    <figure>
-        <img
-          src="./assets/images/local_1.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-	<figure>
-        <img
-          src="./assets/images/local_2.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-	<figure>
-        <img
-          src="./assets/images/local_3.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-
- 
-  </div>
-  </article>
+        </section>
       
-		<!-- แอปใบสำคัญและเอกสารธุรกิจ -->
-		<article class="card voucher-project reveal">
-  <p class="card-label">// EXPERIMENTAL PROJECT</p>
+        <section>
+          <h4>เลือกประเภทใบสำคัญ</h4>
+          <p>
+            สามารถเลือกประเภท ใบสำคัญรับ ใบสำคัญจ่าย บิลเงินสด 
+            ใบเสนอราคา ใบแจ้งหนี้ หรือใบเสร็จรับเงิน
+            ตามความต้องการ
+          </p>
+        </section>
+      
+        <section>
+          <h4>ฟอร์มใช้ง่าย</h4>
+          <p>
+            ออกแบบให้บันทึกข้อมูลได้ง่าย และสะดวกรวดเร็ว 
+            สามารถบึกทึกแล้วมาแก้ไขภายหลัง
+            ออแบบให้รวมแวท หรือหัก ณ ที่จ่าย หรือไม่มีภาษีได้		
+          </p>
+        </section>
+      
+        <section>
+          <h4>ตั้งค่าสะดวก</h4>
+          <p>
+            รองรับการตั้งค่ากิจการ หรือเป็นบุคคลธรรมดา 
+            (สำหรับฟรีแลนซ์) แล้วยังมี ข้อมูลลูกค้าก็ สามารถบันทึก
+            เก็บไว้ ไม่ต้องกรอกข้อมูลซ้ำ ป้องกันความผิดพลาด
+          </p>
+        </section>
 
-  <h3>แอปใบสำคัญและเอกสารธุรกิจ</h3>
+        <section>
+          <h4>ใช้งานออฟไลน์ด้วย SQLite</h4>
+          <p>
+            จัดเก็บข้อมูลกิจการ ลูกค้า และเอกสารภายในเครื่อง
+            ด้วย SQLite โดยไม่ต้องล็อกอิน
+            พร้อมตั้งค่าข้อมูลผู้ประกอบการและรูปแบบภาษีเริ่มต้น
+          </p>
+        </section>
 
-  <p>
-    แอปสำหรับสร้างและจัดการเอกสารธุรกิจ
-    รวมงานเอกสารที่ใช้บ่อยไว้ในที่เดียว
-    ตั้งแต่การกรอกข้อมูลลูกค้า เพิ่มรายการ
-    บันทึกเอกสาร ไปจนถึงการพิมพ์สำหรับนำไปใช้งาน
-  </p>
+        <section>
+          <h4>สำรองและกู้คืนข้อมูล</h4>
+          <p>
+            ส่งออกข้อมูลเป็นไฟล์ JSON สำหรับเก็บสำรอง
+            แชร์ไฟล์ไปจัดเก็บภายนอก
+            และนำไฟล์สำรองกลับมากู้คืนข้อมูลเมื่อจำเป็น
+          </p>
+        </section>
+      </div>
 
-  <ul class="document-types" aria-label="ประเภทเอกสารที่รองรับ">
-    <li>ใบสำคัญรับ</li>
-    <li>ใบสำคัญจ่าย</li>
-    <li>บิลเงินสด</li>
-    <li>ใบเสนอราคา</li>
-    <li>ใบแจ้งหนี้</li>
-    <li>ใบเสร็จรับเงิน</li>
-  </ul>
+      <ul class="tag-list">
+        <li class="tag">Business Documents</li>
+        <li class="tag">SQLite</li>
+        <li class="tag">Offline-first</li>
+        <li class="tag">Print</li>
+        <li class="tag">JSON Backup</li>
+      </ul>
 
-  <div class="voucher-features">
-    <section>
-      <h4>สร้าง บันทึก และพิมพ์เอกสาร</h4>
-      <p>
-        จัดการเลขที่เอกสาร วันที่ ข้อมูลลูกค้า และสถานะเอกสาร
-        พร้อมระบบบันทึกข้อมูลและพิมพ์เอกสาร
-        เพื่อช่วยให้การทำงานเป็นระเบียบและค้นหาย้อนหลังได้สะดวก
+      <p class="gallery-hint" style="margin-top: 24px; color: var(--muted); font-size: 0.85rem;">
+        กดที่รูปเพื่อดูภาพขนาดเต็ม
       </p>
-    </section>
-	
-	<section>
-      <h4>เลือกประเภทใบสำคัญ</h4>
-      <p>
-        สามารถเลือกประเภท ใบสำคัญรับ ใบสำคัญจ่าย บิลเงินสด 
-		ใบเสนอราคา ใบแจ้งหนี้ หรือใบเสร็จรับเงิน
-		ตามความต้องการ
-	  </p>
-    </section>
-	
-	<section>
-      <h4>ฟอร์มใช้ง่าย</h4>
-      <p>
-        ออกแบบให้บันทึกข้อมูลได้ง่าย และสะดวกรวดเร็ว 
-		สามารถบึกทึกแล้วมาแก้ไขภายหลัง
-        ออแบบให้รวมแวท หรือหัก ณ ที่จ่าย หรือไม่มีภาษีได้		
-      </p>
-    </section>
-	
-	<section>
-      <h4>ตั้งค่าสะดวก</h4>
-      <p>
-        รองรับการตั้งค่ากิจการ หรือเป็นบุคคลธรรมดา 
-		(สำหรับฟรีแลนซ์) แล้วยังมี ข้อมูลลูกค้าก็ สามารถบันทึก
-		เก็บไว้ ไม่ต้องกรอกข้อมูลซ้ำ ป้องกันความผิดพลาด
-      </p>
-    </section>
 
-    <section>
-      <h4>ใช้งานออฟไลน์ด้วย SQLite</h4>
-      <p>
-        จัดเก็บข้อมูลกิจการ ลูกค้า และเอกสารภายในเครื่อง
-        ด้วย SQLite โดยไม่ต้องล็อกอิน
-        พร้อมตั้งค่าข้อมูลผู้ประกอบการและรูปแบบภาษีเริ่มต้น
-      </p>
-    </section>
-
-    <section>
-      <h4>สำรองและกู้คืนข้อมูล</h4>
-      <p>
-        ส่งออกข้อมูลเป็นไฟล์ JSON สำหรับเก็บสำรอง
-        แชร์ไฟล์ไปจัดเก็บภายนอก
-        และนำไฟล์สำรองกลับมากู้คืนข้อมูลเมื่อจำเป็น
-      </p>
-    </section>
-	
-	
-	
-	
-	
-	
+      <div class="voucher-gallery click-gallery">
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ bill_1" data-title="แอปใบสำคัญ — รูปที่ 1">
+            <img src="./assets/images/bill_1.png" alt="บิล 1" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ bill_2" data-title="แอปใบสำคัญ — รูปที่ 2">
+            <img src="./assets/images/bill_2.png" alt="บิล 2" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ bill_3" data-title="แอปใบสำคัญ — รูปที่ 3">
+            <img src="./assets/images/bill_3.png" alt="บิล 3" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ bill_6" data-title="แอปใบสำคัญ — รูปที่ 4">
+            <img src="./assets/images/bill_6.png" alt="บิล 6" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ bill_4" data-title="แอปใบสำคัญ — รูปที่ 5">
+            <img src="./assets/images/bill_4.png" alt="บิล 4" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>
+        <figure>
+          <button class="image-button" type="button" aria-label="ขยายภาพ bill_5" data-title="แอปใบสำคัญ — รูปที่ 6">
+            <img src="./assets/images/bill_5.png" alt="บิล 5" loading="lazy" decoding="async" width="1080" height="2400">
+          </button>
+        </figure>    
+      </div>
+    </article>
   </div>
-
-  <ul class="tag-list">
-    <li class="tag">Business Documents</li>
-    <li class="tag">SQLite</li>
-    <li class="tag">Offline-first</li>
-    <li class="tag">Print</li>
-    <li class="tag">JSON Backup</li>
-  </ul>
-
-  <div class="voucher-gallery">
-    <figure>
-        <img
-          src="./assets/images/bill_1.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-	
-	<figure>
-        <img
-          src="./assets/images/bill_2.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-	<figure>
-        <img
-          src="./assets/images/bill_3.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-	<figure>
-        <img
-          src="./assets/images/bill_6.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-	<figure>
-        <img
-          src="./assets/images/bill_4.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>
-	<figure>
-        <img
-          src="./assets/images/bill_5.png"          
-          loading="lazy"
-          decoding="async"
-          width="1080"
-          height="2400"
-        >
-    </figure>    
-  </div>
-</article>
-        </div>
-    </section>
+</section>
+    
 
     <!-- Contact -->
     <section class="section contact-section" id="contact">
